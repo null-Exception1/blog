@@ -808,14 +808,39 @@ And then the thing took off like a rocket:
 
 ## Removed json.Marshal overhead (caching)
 
-| Benchmark                  | Iterations | Time/op      | Bytes/op | Allocs/op |
-|----------------------------|------------|--------------|----------|-----------|
-| **BlocksHandler**          | 3780       | 287,733 ns   | 208,379  | 1723      |
-| **RoomsBlocksHandler**     | 1,000,000,000 | 0.0003799 ns | 0        | 0         |
+```
+Running tool: /usr/local/go/bin/go test -test.fullpath=true -benchmem -run=^$ -bench ^BenchmarkRoomsBlocksHandler$ golang/benchmarks/simplefetch
+
+goos: linux
+goarch: amd64
+pkg: golang/benchmarks/simplefetch
+cpu: Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+=== RUN   BenchmarkRoomsBlocksHandler
+BenchmarkRoomsBlocksHandler
+BenchmarkRoomsBlocksHandler-4              18542             87024 ns/op             11491 req/s           11587 B/op             101 allocs/op
+PASS
+ok      golang/benchmarks/simplefetch   2.968s
+```
+```
+Running tool: /usr/local/go/bin/go test -test.fullpath=true -benchmem -run=^$ -bench ^BenchmarkBlocksHandler$ golang/benchmarks/simplefetch
+
+goos: linux
+goarch: amd64
+pkg: golang/benchmarks/simplefetch
+cpu: Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+=== RUN   BenchmarkBlocksHandler
+BenchmarkBlocksHandler
+CACHING:  true
+CACHE HITS:  87716
+CACHE MISSES:  1
+BenchmarkBlocksHandler-4            4177            286186 ns/op          197142 B/op       1681 allocs/op
+PASS
+ok      golang/benchmarks/simplefetch   1.204s
+```
 
 ---
 
-This number... 0.0003799 ns this is the kind of latency i expected from Go. 
+This is the kind of latency i expected from Go. 
 
 Honestly felt kind of good about myself after that.
 
