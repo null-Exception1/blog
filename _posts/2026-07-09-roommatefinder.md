@@ -1029,7 +1029,7 @@ services:
       LOG_FORMAT: text
       LOG_LEVEL: debug
       CACHING: true
-      PEPPER: prabhansharularegaytogether
+      PEPPER: redacted
     ports:
       - "8080:8080"
     depends_on:
