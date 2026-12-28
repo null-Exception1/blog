@@ -453,11 +453,11 @@ At the time, I wasn't aware that it was because of this, but now i'm aware. More
 
 Secondly -
 
->NEVER PUT A F###### MUTEX IN AN ANONYMOUS GOROUTINE AS LOCK AND DEFER HOLY ####
+>NEVER PUT A (bleep)-ing MUTEX IN AN ANONYMOUS GOROUTINE AS LOCK AND DEFER HOLY (bleep)
 
 Yeah. I spend too long wondering why it all deadlocked on me. use Mutexes wisely.
 
->if you return in the middle of a locked mutex it WILL #### YOU OVER
+>if you return in the middle of a locked mutex it WILL (bleep) YOU OVER
 
 Excuse my language, i was a bit tired of these bugs appearing. But yeah if you do a return while mutex is locked and don't defer it, then it just stays locked forever, deadlocking.
 
@@ -720,7 +720,7 @@ case <-ticker.C:
 
 Yeah i don't know what happened there, moving on.
 
->then i decided to just say #### it we ball and tested all the testcases
+>then i decided to just say (bleep) it we ball and tested all the testcases
 
 So it cleared up 80% testcases on it's own because of the code i had already designed so it was majorly some of the recovery code that was left over to do properly
 
