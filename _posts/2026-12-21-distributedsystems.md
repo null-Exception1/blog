@@ -61,7 +61,7 @@ in the paper.
 
 Probably for the best I explain this one
 
-![alt text](../assets/images/image-1.png)
+![alt text](/assets/images/image-1.png)
 
 so this comes from the actual MapReduce paper that Google published a while ago
 
@@ -375,7 +375,7 @@ So how does it work?
 ### Basics of Raft
 
 
-![alt text](../assets/images/image.png)
+![alt text](/assets/images/image.png)
 
 So in the Raft consensus algorithm, each server can be one of the following states
 
@@ -391,7 +391,7 @@ So in the Raft consensus algorithm, each server can be one of the following stat
 
 This doesn't even begin to scratch the surface of the complexity of cases that can happen. But these are just the main states you find them in.
 
-![alt text](<../assets/images/image-copy.png>)
+![alt text](</assets/images/image-copy.png>)
 
 Usually the normal state looks like this, and if the `Leader` crashes, then after a timeout, `Follower`s become `Candidate` servers looking for a new leader. When this `Leader` comes back, it has an higher `term` number so it retriggers an election.
 
@@ -516,7 +516,7 @@ Raft is the perfect example of how setting up short term code can completely coo
 This is the only way that a `Leader` gets elected whose log is completely up to date. This is because `Candidate`s dry out someone elses votes if their log is worse than its own.
 
 
-![alt text](<../assets/images/image-copy-2.png>)
+![alt text](</assets/images/image-copy-2.png>)
 
 So this is the part where the assignment recommended that for `log` recovery, we implement a proper guiding system where the `Follower` sends hints to the `Leader` about how to go about recovering and making its log entries up to date.
 
