@@ -6,7 +6,6 @@ tags:
   - systems
   - distributed systems
   - go
-  - 6.5840
 math: true
 ---
 
